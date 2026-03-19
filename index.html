@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>漫剧结算与合同发起全流程</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecef 100%);
+            color: #2d3748;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #4a5568;
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 24px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3182ce;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin: 40px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .flow-container {
+            margin-bottom: 60px;
+        }
+
+        .flow-step {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .flow-step::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 48px;
+            bottom: -30px;
+            width: 2px;
+            background: #cbd5e0;
+            z-index: 1;
+        }
+
+        .flow-step:last-child::before {
+            display: none;
+        }
+
+        .flow-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: #3182ce;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            z-index: 2;
+            margin-right: 20px;
+        }
+
+        .step-content {
+            flex: 1;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 12px;
+        }
+
+        .step-content p, .step-content ul {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        .step-content ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        .step-content li {
+            margin-bottom: 6px;
+        }
+
+        .substep {
+            background: #f7fafc;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border-left: 3px solid #4299e1;
+        }
+
+        .substep:last-child {
+            margin-bottom: 0;
+        }
+
+        .substep h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ebf8ff 0%, #e6fffa 100%);
+            border: 1px solid #81e6d9;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            color: #2c5282;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .critical-points {
+            margin-top: 60px;
+            padding: 40px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .point-group {
+            margin-bottom: 30px;
+        }
+
+        .point-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .point-group h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4299e1;
+        }
+
+        .point-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .point-item {
+            background: #f7fafc;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 3px solid #4299e1;
+        }
+
+        .point-item strong {
+            color: #2d3748;
+        }
+
+        .point-item p {
+            color: #4a5568;
+            margin-top: 6px;
+            font-size: 0.95rem;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: #a0aec0;
+            font-size: 1.5rem;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .flow-step::before {
+                left: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 漫剧结算与合同发起全流程</h1>
+            <p>涵盖漫剧结算数据流转、关键操作要点、合同发起流程及注意事项</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">核心系统</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">主要流程</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">关键要点</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">第一部分：漫剧结算全流程</div>
+
+        <div class="flow-container">
+            <div class="flow-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>数据导入：漫剧后台</h3>
+                    <div class="substep">
+                        <h4>操作要点</h4>
+                        <ul>
+                            <li>导入包含收入、成本等全量数据</li>
+                            <li>基础信息维护准确性至关重要</li>
+                        </ul>
+                    </div>
+                    <div class="substep">
+                        <h4>抖音账单导入规则</h4>
+                        <ul>
+                            <li>一轮：全量直接导入，保持原始数据，含自带分销ID</li>
+                            <li>二轮：补充分销ID为空的数据</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="flow-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>数据接入：数据中台</h3>
+                    <p>接入漫剧后台导入的全量数据，进行初步处理和整合</p>
+                    <div class="substep">
+                        <h4>输出</h4>
+                        <ul>
+                            <li>分销数据 → 分销后台</li>
+                            <li>接收 ← 分销后台返回的分销成本数据</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="flow-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>分销数据处理：分销后台</h3>
+                    <p>接入数据中台输出的分销数据，计算并返回分销成本数据</p>
+                    <div class="substep">
+                        <h4>关键动作</h4>
+                        <ul>
+                            <li>输出分销成本数据 → 数据中台</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="flow-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>数据汇总：数据中台</h3>
+                    <p>整合漫剧数据 + 分销成本数据，整理汇总后传递</p>
+                    <div class="substep">
+                        <h4>输出</h4>
+                        <ul>
+                            <li>汇总数据 → 稿酬后台</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="flow-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>合同信息获取：稿酬后台</h3>
+                    <p>根据漫剧ID，查询版权系统中的合同信息</p>
+                    <div class="substep">
+                        <h4>关键信息</h4>
+                        <ul>
+                            <li>分成比例（转授权、自用、端原生等）</li>
+                            <li>合同有效期</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-arrow">↓</div>
+
+            <div class="flow-step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>内容分成计算：稿酬后台</h3>
+                    <p>基于汇总数据和合同信息，完成最终结算计算</p>
+                    <div class="substep">
+                        <h4>输出</h4>
+                        <ul>
+                            <li>结算结果</li>
+                            <li>报表数据</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight-box">
+            <h3>💡 漫剧结算业务职责（数据唯一对接人）</h3>
+            <ul style="color: #2c5282; font-size: 0.95rem; line-height: 1.8;">
+                <li><strong>数据问题：</strong>处理缺失、重复等数据错误</li>
+                <li><strong>系统问题：</strong>推进功能优化、系统对接</li>
+                <li><strong>合同问题：</strong>反馈比例维护、成品绑定、补协签署</li>
+                <li><strong>其他问题：</strong>统一对接协调</li>
+            </ul>
+        </div>
+
+        <div class="section-title">第二部分：漫剧合同发起关键点</div>
+
+        <div class="critical-points">
+            <div class="point-group">
+                <h3>1. 业务操作要点</h3>
+                <div class="point-list">
+                    <div class="point-item">
+                        <strong>分成比例填写</strong>
+                        <p>核心字段：转授权、自用、端原生（自然流）、端原生（非自然流）四个比例</p>
+                    </div>
+                    <div class="point-item">
+                        <strong>标准合同</strong>
+                        <p>按下图对应填写分成比例。付款合同需走漫剧后台入驻，主体类型选"供应商"</p>
+                    </div>
+                    <div class="point-item">
+                        <strong>非标合同</strong>
+                        <p>据实际签订情况填写，区分转授权/自用/端原生比例。付款/收款/收付一体需选对应主体类型</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="point-group">
+                <h3>2. 合同类型与主体选择</h3>
+                <div class="point-list">
+                    <div class="point-item">
+                        <strong>标准合同</strong>
+                        <p>付款合同 → 漫剧后台入驻 → 主体类型：供应商</p>
+                    </div>
+                    <div class="point-item">
+                        <strong>非标合同 - 付款合同</strong>
+                        <p>需走供应商入驻 → 主体类型：供应商 → 不入驻则后续无法支付</p>
+                    </div>
+                    <div class="point-item">
+                        <strong>非标合同 - 收款合同</strong>
+                        <p>主体类型：客户</p>
+                    </div>
+                    <div class="point-item">
+                        <strong>非标合同 - 收付一体合同</strong>
+                        <p>主体类型：供应商或客户（均可）</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="point-group">
+                <h3>3. 后续影响</h3>
+                <div class="point-list">
+                    <div class="point-item">
+                        <strong>非标合同不入驻的后果</strong>
+                        <p>发起付款时无法支付；系统不支持后端自动带出供应商信息及账务处理，需人工结算或制定其他方案</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">📌 基础信息维护关键点（漫剧后台）</div>
+        <div class="critical-points">
+            <div class="point-list">
+                <div class="point-item">
+                    <strong>抖音端原生ID & 内容中心漫剧ID绑定</strong>
+                    <p>务必准确，否则结算错主体和分成数据</p>
+                </div>
+                <div class="point-item">
+                    <strong>作品类型</strong>
+                    <p>简易动画 / 动画短剧等，不同类型计算逻辑不同</p>
+                </div>
+                <div class="point-item">
+                    <strong>账号主体</strong>
+                    <p>我方端原生 / 对方端原生等，主体不同分成逻辑不同</p>
+                </div>
+                <div class="point-item">
+                    <strong>收入渠道</strong>
+                    <p>抖音 / 红果等，渠道不同分成逻辑不同</p>
+                </div>
+                <div class="point-item">
+                    <strong>机构类型</strong>
+                    <p>机构 / 个人，类型不同分成逻辑不同</p>
+                </div>
+                <div class="point-item">
+                    <strong>结算状态</strong>
+                    <p>永久不结算及其原因，用于后期补结算依据</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
